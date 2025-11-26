@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR Simulation | Interactive Physics</title>
+    
+    <!-- Load Tailwind CSS for modern, utility styling for the overlay controls -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Load A-Frame (3D framework) and AR.js (AR library) -->
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <style>
+        /* Custom CSS to ensure the AR scene takes over the screen */
+        body {
+            margin: 0;
+            overflow: hidden; /* Prevent scrolling when AR is active */
+            font-family: 'Inter', sans-serif;
+            background-color: #1f2937;
+        }
+        
+        /* The A-Frame/AR.js canvas will fill the viewport */
+        a-scene {
+            display: block;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Styling for the control panel overlay */
+        .ar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999; /* Ensure it's above the AR scene */
+            width: 100%;
+            pointer-events: none; /* Allows clicks to pass through by default */
+        }
+
+        /* Container for controls */
+        .control-panel {
+            pointer-events: auto; /* Re-enable clicks inside the panel */
+            background: rgba(30, 58, 138, 0.9); /* Dark Blue with slight transparency */
+            backdrop-filter: blur(5px);
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 1rem;
+            color: white;
+            text-align: center;
+        }
+        
+        /* Utility for the back button (fixed to top left) */
+        .back-btn {
+            pointer-events: auto;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1000;
+            display: inline-block; 
+            text-decoration: none;
+        }
+
+        /* Style for the range slider track and thumb */
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 8px;
+            background: #ffffff30;
+            border-radius: 4px;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #3b82f6; /* Blue thumb */
+            margin-top: -6px;
+            cursor: pointer;
+        }
+        
+        /* Hide a-scene component logs */
+        .a-loader-title {
+            display: none !important;
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="style.css"> 
+</head>
+
+<body>
+    <!-- Overlay for Controls and Back Button -->
+    <div class="ar-overlay">
+        <div class="control-panel">
+            <h1 class="text-xl font-bold mb-2">AR Pendulum Simulation</h1>
+            <p class="text-sm text-gray-300 mb-4">Point your camera at the 'Hiro' marker to see the pendulum in action.</p>
+
+            <!-- INTERACTIVE CONTROLS -->
+            <div class="mt-4 space-y-4 px-2">
+                <!-- Length Slider -->
+                <div class="text-left">
+                    <label for="length-slider" id="length-label" class="text-sm font-medium block mb-1">Length (L): 1.5 m</label>
+                    <input type="range" id="length-slider" min="0.5" max="3.0" step="0.1" value="1.5"
+                           class="w-full">
+                </div>
+                <!-- Angle Slider -->
+                <div class="text-left">
+                    <label for="angle-slider" id="angle-label" class="text-sm font-medium block mb-1">Initial Angle ($\theta$): $45^\circ$</label>
+                    <input type="range" id="angle-slider" min="5" max="85" step="5" value="45"
+                           class="w-full">
+                </div>
+            </div>
+            <!-- END INTERACTIVE CONTROLS -->
+        </div>
+    </div>
+    
+    <!-- FIX: Corrected navigation from button to anchor tag to resolve SyntaxError -->
+    <a href="index.html" class="back-btn bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg shadow-lg transition duration-200">
+        &larr; Exit AR
+    </a>
+    
+
+    <!-- A-Frame Component for Simple Pendulum Motion (Physics Logic) -->
+    <script>
+        AFRAME.registerComponent('simple-pendulum', {
+            schema: {
+                mass: {type: 'number', default: 0.2}, // kg
+                length: {type: 'number', default: 1.5}, // meters
+                g: {type: 'number', default: 9.8}, // m/s^2
+                initialAngle: {type: 'number', default: 45}, // degrees
+                time: {type: 'number', default: 0} // Time accumulator for harmonic motion
+            },
+            
+            init: function() {
+                this.bob = document.getElementById('pendulum-bob');
+                this.string = document.getElementById('pendulum-string');
+                this.recalculatePhysics();
+            },
+
+            // Called when component attributes (length or angle) are changed via the sliders
+            update: function() {
+                this.recalculatePhysics();
+                // Immediately update the visual position to the new initial angle
+                this.updatePosition(this.data.initialAngleRad);
+            },
+
+            recalculatePhysics: function() {
+                // Convert degrees to radians for math functions
+                this.data.initialAngleRad = THREE.MathUtils.degToRad(this.data.initialAngle);
+                
+                // Calculate angular frequency: $\omega = \sqrt{\frac{g}{L}}$
+                this.data.omega = Math.sqrt(this.data.g / this.data.length);
+            },
+
+            tick: function(t, dt) {
+                // Accumulate time passed in seconds
+                this.data.time += dt / 1000;
+                
+                // Simple Harmonic Motion formula (for small angles, though we use it up to 85° for visualization):
+                // $\theta(t) = \theta_{max} \cos(\omega t)$
+                const angle = this.data.initialAngleRad * Math.cos(this.data.omega * this.data.time);
+                
+                this.updatePosition(angle);
+            },
+
+            updatePosition: function(angle) {
+                const L = this.data.length;
+
+                // Cartesian coordinates (pivot is at (0, 0, 0))
+                const x = L * Math.sin(angle);
+                const y = -L * Math.cos(angle);
+
+                // Update bob position
+                this.bob.setAttribute('position', `${x} ${y} 0`);
+
+                // Update string geometry and rotation
+                if (this.string) {
+                    const string_x = x / 2;
+                    const string_y = y / 2;
+                    const rotationZ = THREE.MathUtils.radToDeg(angle);
+
+                    this.string.setAttribute('position', `${string_x} ${string_y} 0`);
+                    this.string.setAttribute('rotation', `0 0 ${rotationZ}`);
+                    
+                    // Set the string length
+                    this.string.setAttribute('geometry', `primitive: box; height: ${L}; width: 0.05; depth: 0.05;`);
+                }
+            }
+        });
+    </script>
+    
+    <!-- Script to handle DOM events from the sliders -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Reference to the A-Frame entity that holds the physics component
+            const entity = document.querySelector('a-marker a-entity[simple-pendulum]');
+            const lengthSlider = document.getElementById('length-slider');
+            const angleSlider = document.getElementById('angle-slider');
+            const lengthLabel = document.getElementById('length-label');
+            const angleLabel = document.getElementById('angle-label');
+
+            const updatePendulum = () => {
+                const length = parseFloat(lengthSlider.value);
+                const angle = parseInt(angleSlider.value);
+
+                // Update UI labels, ensuring LaTeX math syntax is used
+                lengthLabel.innerHTML = `Length (L): ${length.toFixed(1)} m`;
+                angleLabel.innerHTML = `Initial Angle ($\theta$): $${angle}^\\circ$`; // Using $^\circ$ for LaTeX degree symbol
+                
+                // Update the A-Frame component attributes
+                // Setting time: 0 forces the component to reset and restart the oscillation cycle
+                entity.setAttribute('simple-pendulum', {
+                    length: length,
+                    initialAngle: angle,
+                    time: 0 
+                });
+            };
+
+            // Initialize the simulation state based on default slider values
+            updatePendulum(); 
+
+            // Listeners for real-time updates
+            lengthSlider.addEventListener('input', updatePendulum);
+            angleSlider.addEventListener('input', updatePendulum);
+        });
+    </script>
+
+
+    <!-- The AR Scene setup -->
+    <a-scene embedded 
+             arjs='sourceType: webcam; 
+                   detectionMode: mono; 
+                   maxDetectionRate: 30; 
+                   canvasWidth: 1280; 
+                   canvasHeight: 960; 
+                   display: block; 
+                   debugUIEnabled: false;'>
+
+        <!-- Marker: 'hiro' pattern -->
+        <a-marker preset='hiro'>
+            
+            <!-- Pivot Point / Ceiling -->
+            <a-box position='0 0.1 0' 
+                   width='0.4' 
+                   height='0.1' 
+                   depth='0.4' 
+                   color='#780000'></a-box>
+
+            <!-- Pendulum String -->
+            <a-entity id="pendulum-string" 
+                      position="0 0 0" 
+                      material="color: black" 
+                      pivot="0 0.75 0" 
+                      rotation="0 0 0"
+                      scale="1 1 1"></a-entity>
+
+
+            <!-- Pendulum Bob -->
+            <a-sphere id="pendulum-bob" 
+                      radius="0.2" 
+                      color="#2563eb" 
+                      position="0 -1.5 0"
+                      shadow></a-sphere>
+                      
+            <!-- The physics component is attached here. Its values are controlled by the sliders. -->
+            <a-entity simple-pendulum="length: 1.5; initialAngle: 45;"></a-entity>
+
+            <!-- Text label -->
+            <a-text value="Interactive Pendulum" 
+                    position="0 1 0" 
+                    align="center" 
+                    color="black" 
+                    scale="0.8 0.8 0.8"
+                    rotation="-90 0 0"></a-text>
+
+        </a-marker>
+
+        <!-- The camera that views the scene -->
+        <a-entity camera></a-entity>
+        
+    </a-scene>
+</body>
+</html>

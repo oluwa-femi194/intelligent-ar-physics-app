@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Topics | WILLS Intelligent AR Physics Learning</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="main-header">
+    <h1>Physics Concepts</h1>
+    <button onclick="goTo('index.html')" class="btn small">🏠 Back to Dashboard</button>
+  </header>
+
+  <main class="topics-container">
+    <h2>Select a Physics Concept</h2>
+    <div class="topics-grid">
+              <div class="topic-card" onclick="openTopic('mechanics')">
+        <h3><span>⚙️</span> Mechanics</h3> 
+        <p>Motion, forces, energy, and Newton’s laws.</p>
+      </div>
+
+              <div class="topic-card" onclick="openTopic('optics')">
+        <h3><span>🔦</span> Optics</h3>
+        <p>Light, lenses, mirrors, and refraction.</p>
+      </div>
+
+              <div class="topic-card" onclick="openTopic('electricity')">
+        <h3><span>⚡</span> Electricity</h3>
+        <p>Current, voltage, resistance, and circuits.</p>
+      </div>
+
+              <div class="topic-card" onclick="openTopic('magnetism')">
+        <h3><span>🧲</span> Magnetism</h3>
+        <p>Magnetic fields, induction, and electromagnets.</p>
+      </div>
+
+              <div class="topic-card" onclick="openTopic('waves')">
+        <h3><span>🌊</span> Waves</h3>
+        <p>Sound, light, interference, and diffraction.</p>
+      </div>
+
+              <div class="topic-card" onclick="openTopic('thermodynamics')">
+        <h3><span>🔥</span> Thermodynamics</h3>
+        <p>Heat, temperature, and energy transfer.</p>
+      </div>
+
+              <div class="topic-card" onclick="openTopic('modern-physics')">
+        <h3><span>⚛️</span> Modern Physics</h3>
+        <p>Atoms, quantum theory, and relativity.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 WILLS Intelligent AR Physics Learning</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+/* ======================================================= */
+/* 1. GLOBAL & BASE STYLES                                 */
+/* ======================================================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f1f5f9; /* Light background for content */
+  color: #1f2937; /* Dark text */
+}
+
+/* ==== HEADER & NAVIGATION ==== */
+.main-header {
+  background: #1e3a8a; /* Dark Blue Header */
+  color: white;
+  text-align: center;
+  padding: 20px 10px;
+  position: relative;
+}
+
+.main-header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.navbar {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* Allows links to wrap on small screens */
+}
+
+.nav-link {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin: 0 12px;
+  padding: 5px 0;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+  border-bottom: 2px solid white; /* Visual indicator for active/hover */
+}
+
+/* ==== BUTTONS (General) ==== */
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb; /* Primary Blue */
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+  text-decoration: none; /* In case the button is used on an anchor tag */
+  display: inline-block;
+}
+
+.btn:hover {
+  background: #1e3a8a;
+}
+
+.btn.small {
+  padding: 8px 15px;
+  font-size: 13px;
+}
+
+.logout {
+  background: #ef4444; /* Red for logout */
+}
+
+.logout:hover {
+  background: #dc2626;
+}
+
+/* ======================================================= */
+/* 2. MAIN DASHBOARD STYLES (index.html)                   */
+/* ======================================================= */
+
+.dashboard {
+  max-width: 1300px; /* Wide container for many features */
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.dashboard h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #1e3a8a;
+}
+
+/* ==== FEATURE GRID (for dashboard) ==== */
+.feature-grid {
+  display: grid;
+  /* Creates a responsive grid with columns that are at least 220px wide */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.feature-card {
+  /* Inherits button styles, then adds card look */
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px 15px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e3a8a;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+  min-height: 80px;
+  text-align: center;
+}
+
+.feature-card:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(37,99,235,0.3);
+}
+
+/* ======================================================= */
+/* 3. PHYSICS TOPICS STYLES (topics.html)                  */
+/* ======================================================= */
+
+.topics-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.topics-container h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #1e3a8a;
+}
+
+/* ==== TOPICS GRID LAYOUT ==== */
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+/* ==== TOPIC CARD STYLING ==== */
+.topic-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  min-height: 120px;
+}
+
+.topic-card:hover {
+  border-color: #2563eb;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(37,99,235,0.2);
+}
+
+.topic-card h3 {
+  /* Using flexbox for alignment of emoji and title text */
+  display: flex; 
+  align-items: center;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e3a8a;
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+/* Style for the emoji icon - Requires emoji to be wrapped in <span> or similar */
+.topic-card h3 > span {
+    margin-right: 10px;
+    font-size: 24px;
+}
+
+.topic-card p {
+  font-size: 14px;
+  color: #4b5563;
+  margin-top: 0;
+}
+
+/* Styles for the selected/active card */
+.topic-card.active {
+  background: #2563eb;
+  color: white;
+  border-color: #1e3a8a;
+  transform: none;
+}
+
+.topic-card.active h3,
+.topic-card.active p {
+  color: white;
+}
+
+/* ======================================================= */
+/* 4. FOOTER                                               */
+/* ======================================================= */
+
+footer {
+  background: #1e3a8a;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 13px;
+  margin-top: 40px;
+  letter-spacing: 0.5px;
+}
+
+
+
+/* ======================================================= */
+/* 4. AR SIMULATION STYLES (ar.html)                       */
+/* ======================================================= */
+
+/* Style the AR viewer container to look like a camera placeholder */
+.ar-box {
+    width: 100%;
+    max-width: 800px; /* Limit max width for a cleaner view */
+    margin: 30px auto;
+    padding: 100px 20px;
+    min-height: 400px;
+    
+    /* Visual styling */
+    background: #4b5563; /* Darker gray background */
+    border: 5px solid #1e3a8a; /* Strong border for visibility */
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    
+    /* Centering content */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.ar-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff; /* White text for contrast */
+    margin-bottom: 5px;
+}
+
+.ar-sub {
+    font-size: 16px;
+    color: #cbd5e1; /* Lighter text for subtitle */
+    margin-top: 0;
+}
+
+/* Adjust the button margin when it's placed after the ar-box */
+.dashboard .btn {
+    margin-top: 20px; 
+    margin-bottom: 40px; /* Space before footer (if present) */
+    display: inline-block; /* Ensure it respects margin */
+}

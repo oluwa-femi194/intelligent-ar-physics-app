@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | WILLS Intelligent AR Physics Learning</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+
+<body>
+
+  <div class="auth-container">
+    <h1>WILLS Intelligent AR Physics Learning</h1>
+
+    <!-- Navigation Tabs -->
+    <div class="auth-tabs">
+      <button id="loginTab" class="active" onclick="showForm('login')">Sign In</button>
+      <button id="signupTab" onclick="showForm('signup')">Sign Up</button>
+      <button id="forgotTab" onclick="showForm('forgot')">Forgot Password</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form active">
+      <h2>Sign In</h2>
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit" class="btn">Login</button>
+      <p class="switch">Don’t have an account? <a href="#" onclick="showForm('signup')">Sign Up</a></p>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm" class="auth-form">
+      <h2>Create Account</h2>
+      <input type="text" placeholder="Full Name" required />
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <input type="password" placeholder="Confirm Password" required />
+      <select required>
+        <option value="">Select Role</option>
+        <option value="student">Student</option>
+        <option value="teacher">Teacher</option>
+      </select>
+      <button type="submit" class="btn">Sign Up</button>
+      <p class="switch">Already have an account? <a href="#" onclick="showForm('login')">Sign In</a></p>
+    </form>
+
+    <!-- Forgot Password Form -->
+    <form id="forgotForm" class="auth-form">
+      <h2>Forgot Password</h2>
+      <input type="email" placeholder="Enter your registered email" required />
+      <button type="submit" class="btn">Reset Password</button>
+      <p class="switch">Remembered? <a href="#" onclick="showForm('login')">Go back to Sign In</a></p>
+    </form>
+  </div>
+
+  
+ 
+
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Models / Visualize - WILLS AR Physics Hub</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for a clean, modern aesthetic */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Light gray background */
+        }
+        .main-header {
+            background-color: #1e3a8a; /* Dark blue header */
+            color: white;
+            /* Increased padding for a larger header */
+            padding: 3rem 0; 
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent; /* Slightly thicker border */
+            /* Increased padding class used directly in HTML now: p-8 */
+        }
+        .feature-card:hover {
+            transform: translateY(-8px) scale(1.03); /* More pronounced lift */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            border-color: #3b82f6; /* Blue border on hover */
+            background-color: #f9fafb; /* Slight background change on hover */
+        }
+        /* Mobile adjustment for padding */
+        @media (max-width: 640px) {
+            .dashboard {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="main-header">
+    <!-- Increased text size for title -->
+    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">WILLS AR Physics Hub</h1>
+    <p class="mt-2 text-xl font-light text-blue-200">Interactive 3D Models & Augmented Reality Simulations</p>
+</header>
+
+<div class="dashboard container mx-auto py-12 px-4">
+    <h2 class="text-3xl font-bold mb-10 text-gray-800 text-center">Select a Simulation to Explore</h2>
+
+    <!-- Increased gap for better spacing -->
+    <div class="feature-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <!-- 1. Simple Pendulum (ACTIVE) -->
+        <!-- Increased padding from p-6 to p-8 -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('pendulum')">
+            <!-- Increased icon size -->
+            <div class="text-6xl mb-4">🕰</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Simple Pendulum</h3>
+            <p class="text-gray-600 mt-2 text-base">Explore how length and angle affect the period of oscillation.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-blue-800 bg-blue-100 rounded-full">AR Ready</span>
+        </div>
+
+        <!-- 2. Projectile Motion (ACTIVE) -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('projectile')">
+            <div class="text-6xl mb-4">🎯</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Projectile Motion</h3>
+            <p class="text-gray-600 mt-2 text-base">Visualize parabolic flight paths based on launch velocity.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">New AR Sim</span>
+        </div>
+
+        <!-- 3. Lens & Optics (ACTIVATED) -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('optics')">
+            <div class="text-6xl mb-4">🔍</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Lens & Optics</h3>
+            <p class="text-gray-600 mt-2 text-base">Trace light rays through convex and concave lenses.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">New AR Sim</span>
+        </div>
+
+        <!-- 4. Hooke's Law Spring (ACTIVE) -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('spring')">
+            <div class="text-6xl mb-4">🌀</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Hooke's Law Spring</h3>
+            <p class="text-gray-600 mt-2 text-base">See the relationship between force, displacement, and spring constant.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">New AR Sim</span>
+        </div>
+        
+        <!-- 5. Wave Interference (ACTIVATED) -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('wave')">
+            <div class="text-6xl mb-4">🌊</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Wave Interference</h3>
+            <p class="text-gray-600 mt-2 text-base">Model constructive and destructive wave interference patterns.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">New AR Sim</span>
+        </div>
+
+        <!-- 6. Circular Motion (ACTIVATED) -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('circular')">
+            <div class="text-6xl mb-4">🔄</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Circular Motion</h3>
+            <p class="text-gray-600 mt-2 text-base">Demonstrate centripetal force and acceleration in 3D.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">New AR Sim</span>
+        </div>
+
+        <!-- 7. Magnetic Fields (ACTIVATED) -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('magnetic')">
+            <div class="text-6xl mb-4">🧲</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Magnetic Fields</h3>
+            <p class="text-gray-600 mt-2 text-base">See field lines generated by current-carrying wires and magnets.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">New AR Sim</span>
+        </div>
+
+        <!-- 8. Electric Field Lines (ACTIVATED) -->
+        <div class="feature-card bg-white p-8 rounded-xl shadow-lg" onclick="openModel('electric')">
+            <div class="text-6xl mb-4">⚡</div>
+            <h3 class="text-2xl font-extrabold text-gray-900">Electric Field Lines</h3>
+            <p class="text-gray-600 mt-2 text-base">Visualize field vectors and equipotential surfaces.</p>
+            <span class="inline-block mt-4 px-4 py-1 text-sm font-semibold text-green-800 bg-green-100 rounded-full">New AR Sim</span>
+        </div>
+
+    </div>
+    
+    <!-- Added Home Button -->
+    <div class="mt-12 text-center">
+        <a href="index.html" class="inline-flex items-center px-8 py-4 border border-transparent text-lg font-medium rounded-xl shadow-xl text-white bg-red-600 hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition duration-150 ease-in-out">
+            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l-2 2m-2-2v10a1 1 0 001 1h3m-5-9l.707.707a1 1 0 01.293.707V19a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4.586a1 1 0 01.293-.707L12 10z"></path></svg>
+            Back to Home
+        </a>
+    </div>
+
+</div>
+
+<script>
+    /**
+     * Navigates to the Augmented Reality (AR) page for the selected model.
+     * @param {string} modelName - The identifier for the model (e.g., 'pendulum').
+     */
+    function openModel(modelName) {
+        // All models are now active and link to ar.html
+        window.location.href = "ar.html?model=" + modelName;
+    }
+</script>
+
+</body>
+</html>
